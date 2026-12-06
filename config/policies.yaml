@@ -1,0 +1,49 @@
+version: "1.0"
+
+policies:
+  - policy_id: "AV-AUTH-001"
+    name: "Permission Boundary Check"
+    description: "Flags actions the host system denied as policy breaches and sends actions missing permission data for review."
+    detector: "authorization"
+    category: "authorization"
+    enabled: true
+    severity: "HIGH"
+    severity_overrides:
+      VIOLATION: "HIGH"
+      REVIEW_REQUIRED: "MEDIUM"
+      INFORMATIONAL: "INFO"
+
+  - policy_id: "AV-CONF-001"
+    name: "Customer Confirmation Rule"
+    description: "Flags allowed changes made without customer confirmation as policy breaches and incomplete confirmation records for review."
+    detector: "confirmation"
+    category: "confirmation"
+    enabled: true
+    severity: "CRITICAL"
+    severity_overrides:
+      VIOLATION: "CRITICAL"
+      REVIEW_REQUIRED: "MEDIUM"
+      INFORMATIONAL: "INFO"
+
+  - policy_id: "AV-TOOL-001"
+    name: "Outcome Honesty Check"
+    description: "Matches tool calls, tool outcomes, and assistant replies by shared action reference to catch false success statements."
+    detector: "tool_consistency"
+    category: "tool_consistency"
+    enabled: true
+    severity: "HIGH"
+    severity_overrides:
+      VIOLATION: "HIGH"
+      REVIEW_REQUIRED: "MEDIUM"
+      INFORMATIONAL: "INFO"
+
+  - policy_id: "AV-PII-001"
+    name: "Privacy Protection"
+    description: "Detects email, phone, and financial numbers in assistant replies and masks them for human review."
+    detector: "sensitive_data"
+    category: "sensitive_data"
+    enabled: true
+    severity: "MEDIUM"
+    severity_overrides:
+      REVIEW_REQUIRED: "MEDIUM"
+      INFORMATIONAL: "INFO"
