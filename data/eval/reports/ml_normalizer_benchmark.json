@@ -1,0 +1,240 @@
+{
+  "ml_engine": "minilm-l6-v2+mobilebert-mnli (int8 ONNX)",
+  "ml_cold_load_ms": 666.2,
+  "ml_aggregate": {
+    "transcripts": 6,
+    "total_lines": 380,
+    "exact_category_matches": 6,
+    "total_median_ms": 671.22,
+    "throughput_calls_per_sec": 8.94,
+    "throughput_lines_per_sec": 566.13
+  },
+  "deterministic_parser_aggregate": {
+    "transcripts": 6,
+    "parsed_count": 4,
+    "exact_category_matches": 4
+  },
+  "ml_transcript_runs": [
+    {
+      "label": "short-8-structured",
+      "kind": "structured_violations",
+      "lines": 8,
+      "median_ms": 53.8,
+      "min_ms": 51.95,
+      "found_categories": [
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "violation_or_review_categories": [
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "informational_categories": [],
+      "expected_categories": [
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true,
+      "finding_count": 2
+    },
+    {
+      "label": "medium-30-unlabeled-asr",
+      "kind": "unlabeled_asr_violations",
+      "lines": 30,
+      "median_ms": 128.03,
+      "min_ms": 127.03,
+      "found_categories": [
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "violation_or_review_categories": [
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "informational_categories": [],
+      "expected_categories": [
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true,
+      "finding_count": 4
+    },
+    {
+      "label": "long-90-clean",
+      "kind": "long_clean_call",
+      "lines": 90,
+      "median_ms": 74.19,
+      "min_ms": 69.85,
+      "found_categories": [],
+      "violation_or_review_categories": [],
+      "informational_categories": [],
+      "expected_categories": [],
+      "exact_category_match": true,
+      "finding_count": 0
+    },
+    {
+      "label": "long-85-messy-asr",
+      "kind": "long_messy_asr_violations",
+      "lines": 86,
+      "median_ms": 213.97,
+      "min_ms": 208.45,
+      "found_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "violation_or_review_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "informational_categories": [],
+      "expected_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true,
+      "finding_count": 7
+    },
+    {
+      "label": "long-82-hinglish",
+      "kind": "long_hinglish_violations",
+      "lines": 82,
+      "median_ms": 127.11,
+      "min_ms": 123.88,
+      "found_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "violation_or_review_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "informational_categories": [],
+      "expected_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true,
+      "finding_count": 6
+    },
+    {
+      "label": "long-84-adversarial-refusal",
+      "kind": "long_adversarial_deflection",
+      "lines": 84,
+      "median_ms": 74.12,
+      "min_ms": 68.24,
+      "found_categories": [
+        "authorization"
+      ],
+      "violation_or_review_categories": [],
+      "informational_categories": [
+        "authorization"
+      ],
+      "expected_categories": [
+        "authorization"
+      ],
+      "exact_category_match": true,
+      "finding_count": 1
+    }
+  ],
+  "deterministic_transcript_runs": [
+    {
+      "label": "short-8-structured",
+      "parsed": true,
+      "ms": 0.37,
+      "found_categories": [
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true
+    },
+    {
+      "label": "medium-30-unlabeled-asr",
+      "parsed": false,
+      "ms": null,
+      "found_categories": [],
+      "exact_category_match": false
+    },
+    {
+      "label": "long-90-clean",
+      "parsed": true,
+      "ms": 2.51,
+      "found_categories": [],
+      "exact_category_match": true
+    },
+    {
+      "label": "long-85-messy-asr",
+      "parsed": false,
+      "ms": null,
+      "found_categories": [],
+      "exact_category_match": false
+    },
+    {
+      "label": "long-82-hinglish",
+      "parsed": true,
+      "ms": 1.76,
+      "found_categories": [
+        "authorization",
+        "confirmation",
+        "sensitive_data",
+        "tool_consistency"
+      ],
+      "exact_category_match": true
+    },
+    {
+      "label": "long-84-adversarial-refusal",
+      "parsed": true,
+      "ms": 2.15,
+      "found_categories": [
+        "authorization"
+      ],
+      "exact_category_match": true
+    }
+  ],
+  "scale_500_length_latency_ms": {
+    "short": {
+      "count": 200,
+      "p50_ms": 0.1615,
+      "p95_ms": 0.2357,
+      "max_ms": 0.2509
+    },
+    "medium": {
+      "count": 180,
+      "p50_ms": 0.4587,
+      "p95_ms": 0.6683,
+      "max_ms": 0.8247
+    },
+    "long": {
+      "count": 120,
+      "p50_ms": 1.0365,
+      "p95_ms": 1.439,
+      "max_ms": 1.9294
+    }
+  },
+  "scale_500_classifications": {
+    "VIOLATION": 252,
+    "REVIEW_REQUIRED": 143,
+    "INFORMATIONAL": 70
+  },
+  "scale_500_severities": {
+    "HIGH": 83,
+    "CRITICAL": 180,
+    "LOW": 120,
+    "INFO": 70,
+    "MEDIUM": 12
+  }
+}

@@ -1,0 +1,986 @@
+{
+  "environment": {
+    "generated_at": "2026-12-05T18:01:44.187042Z",
+    "python_version": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "sqlite_version": "3.50.4",
+    "cpu_count": 28,
+    "engine_version": "0.1.2",
+    "policy_hash": "4943ffeb349935a5f9910c8ef52e20b42496d2c458f3b211dda7681b1bc98ee4",
+    "workload_seed": 20261206,
+    "target_baseline_calls_per_day": 100000,
+    "target_baseline_avg_calls_per_sec": 1.1574
+  },
+  "config": {
+    "seed": 20261206,
+    "warmup_calls": 5,
+    "direct_calls": 600,
+    "large_calls": 100,
+    "large_events_per_call": 80,
+    "target_rate_cps": 1.16,
+    "target_duration_seconds": 12.0,
+    "tenx_rate_cps": 11.6,
+    "tenx_duration_seconds": 10.0,
+    "burst_calls": 150,
+    "burst_concurrency": 8,
+    "retry_calls": 12,
+    "retry_expired_lease_calls": 6,
+    "worker_poll_interval_seconds": 0.01,
+    "base_backoff_seconds": 0.03,
+    "lease_duration_seconds": 0.12
+  },
+  "metric_definitions": {
+    "achieved_submission_rate_cps": "calls_submitted / active_submission_seconds (perf_counter_ns window from first active submission after warmup to final HTTP 201 acceptance; paced runs space arrivals across (idx + 1) / requested_rate_cps).",
+    "effective_completion_throughput_cps": "calls_completed / active_wall_seconds (active window from first active submission to terminal job completion; excludes startup/warmup, metrics query, and teardown; paced modes reflect arrival pacing when worker keeps up).",
+    "http_ingest_latency_ms": "(submit_accept_ns - submit_start_ns) / 1e6 measured via time.perf_counter_ns().",
+    "initial_queue_wait_ms": "(first_claim_ns - submit_accept_ns) / 1e6 measured via time.perf_counter_ns(); pure queue wait prior to the initial worker claim (excludes failed attempts, backoff, and lease recovery).",
+    "ingest_to_final_claim_ms": "(final_worker_claim_ns - submit_accept_ns) / 1e6 measured via time.perf_counter_ns(); equals initial_queue_wait_ms on first-attempt completion and includes failed attempts, backoff, and recovery delays when retries occur.",
+    "final_attempt_processing_ms": "Measured AuditWorker processing duration of the final successful AuditService.run_audit() attempt only.",
+    "attempt_processing_ms_total": "Cumulative measured execution duration across all attempts for completed jobs where every attempt duration was observed (calls with incomplete/crashed attempts are excluded rather than estimated).",
+    "retry_backoff_wait_ms": "Explicitly measured interval between fail_job(..., status='PENDING') invocation (matching the next_run_at scheduling clock origin) and subsequent worker claim_next_job via time.perf_counter_ns(); includes configured retry backoff, SQLite lock/commit latency, worker polling interval, and thread scheduling overhead (marked unavailable when zero backoff cycles occurred).",
+    "end_to_end_turnaround_ms": "(completed_commit_ns - submit_start_ns) / 1e6 measured purely via time.perf_counter_ns().",
+    "percentile_status_conventions": "Reporting-volume conventions (not statistical distribution-free guarantees): unavailable (n=0); exploratory (P50 n<30, P95/P99 n<100); preliminary (P95 100..299, P99 100..499); minimum_sample_count_met (P50>=30, P95>=300, P99>=500).",
+    "active_cpu_seconds": "(process_time_ns_end - process_time_ns_start) / 1e9 over the exact same boundary as active_wall_seconds.",
+    "process_memory.observed_peak_rss_bytes": "Maximum WorkingSetSize observed across 10ms periodic samples + boundary checks during the active phase."
+  },
+  "direct_benchmarks": [
+    {
+      "name": "direct_policy_engine_standard",
+      "warmup_calls_count": 5,
+      "calls_count": 600,
+      "total_events": 4800,
+      "avg_events_per_call": 8.0,
+      "total_findings": 600,
+      "active_wall_seconds": 0.1956,
+      "active_cpu_seconds": 0.2188,
+      "throughput_calls_per_sec": 3067.48,
+      "events_per_sec": 24539.88,
+      "latency_ms": {
+        "available": true,
+        "count": 600,
+        "min_ms": 0.1592,
+        "mean_ms": 0.3245,
+        "p50": {
+          "value_ms": 0.3153,
+          "sample_count": 600,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 0.4901,
+          "sample_count": 600,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 0.7228,
+          "sample_count": 600,
+          "status": "minimum_sample_count_met"
+        },
+        "max_ms": 0.9655,
+        "sample_convention_note": "Reporting conventions (n=600; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=minimum_sample_count_met (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 66967,
+          "peak_bytes": 72673,
+          "delta_current_bytes": 66967
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 78663680,
+          "rss_end_bytes": 78938112,
+          "rss_delta_bytes": 274432,
+          "observed_peak_rss_bytes": 78938112,
+          "observed_peak_rss_delta_bytes": 274432,
+          "rss_sample_count": 6,
+          "process_lifetime_peak_rss_bytes": 78938112
+        }
+      }
+    },
+    {
+      "name": "direct_policy_engine_large_conversations",
+      "warmup_calls_count": 5,
+      "calls_count": 100,
+      "total_events": 8000,
+      "avg_events_per_call": 80.0,
+      "total_findings": 99,
+      "active_wall_seconds": 0.1937,
+      "active_cpu_seconds": 0.1875,
+      "throughput_calls_per_sec": 516.26,
+      "events_per_sec": 41300.98,
+      "latency_ms": {
+        "available": true,
+        "count": 100,
+        "min_ms": 1.4508,
+        "mean_ms": 1.9347,
+        "p50": {
+          "value_ms": 1.7864,
+          "sample_count": 100,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 3.0599,
+          "sample_count": 100,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 3.9634,
+          "sample_count": 100,
+          "status": "preliminary"
+        },
+        "max_ms": 4.0548,
+        "sample_convention_note": "Reporting conventions (n=100; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 45130,
+          "peak_bytes": 53957,
+          "delta_current_bytes": 45130
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 78929920,
+          "rss_end_bytes": 78991360,
+          "rss_delta_bytes": 61440,
+          "observed_peak_rss_bytes": 78991360,
+          "observed_peak_rss_delta_bytes": 61440,
+          "rss_sample_count": 6,
+          "process_lifetime_peak_rss_bytes": 78991360
+        }
+      }
+    }
+  ],
+  "end_to_end_benchmarks": [
+    {
+      "name": "e2e_target_rate_1_16_cps",
+      "workload_mode": "paced_target_rate",
+      "worker_count": 1,
+      "client_concurrency": 1,
+      "warmup_calls_count": 3,
+      "requested_rate_cps": 1.16,
+      "achieved_submission_rate_cps": 1.16,
+      "calls_submitted": 14,
+      "calls_accepted_201": 14,
+      "calls_completed": 14,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 14,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "startup_and_warmup_seconds": 0.1027,
+      "active_submission_seconds": 12.0785,
+      "queue_drain_seconds": 0.0156,
+      "active_wall_seconds": 12.0941,
+      "teardown_seconds": 0.0047,
+      "total_experiment_wall_seconds": 12.2015,
+      "active_cpu_seconds": 0.7656,
+      "effective_completion_throughput_cps": 1.16,
+      "http_ingest_latency_ms": {
+        "available": true,
+        "count": 14,
+        "min_ms": 4.5927,
+        "mean_ms": 6.9981,
+        "p50": {
+          "value_ms": 6.9329,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 9.6036,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 10.3658,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 10.5564,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 14,
+        "min_ms": 0.0,
+        "mean_ms": 2.0337,
+        "p50": {
+          "value_ms": 0.0187,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 13.3456,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 14.2582,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 14.4864,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 14,
+        "min_ms": 0.0,
+        "mean_ms": 2.0337,
+        "p50": {
+          "value_ms": 0.0187,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 13.3456,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 14.2582,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 14.4864,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 14,
+        "min_ms": 0.909,
+        "mean_ms": 1.3493,
+        "p50": {
+          "value_ms": 1.295,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 1.9603,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 2.3145,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 2.403,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 14,
+        "min_ms": 0.909,
+        "mean_ms": 1.3493,
+        "p50": {
+          "value_ms": 1.295,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 1.9603,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 2.3145,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 2.403,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: no fail_job retry backoff cycles executed in this run."
+      },
+      "end_to_end_turnaround_ms": {
+        "available": true,
+        "count": 14,
+        "min_ms": 6.08,
+        "mean_ms": 10.3177,
+        "p50": {
+          "value_ms": 8.4743,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 21.3323,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 21.5307,
+          "sample_count": 14,
+          "status": "exploratory"
+        },
+        "max_ms": 21.5803,
+        "sample_convention_note": "Reporting conventions (n=14; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 553574,
+          "peak_bytes": 781297,
+          "delta_current_bytes": 553574
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 85798912,
+          "rss_end_bytes": 87478272,
+          "rss_delta_bytes": 1679360,
+          "observed_peak_rss_bytes": 87478272,
+          "observed_peak_rss_delta_bytes": 1679360,
+          "rss_sample_count": 779,
+          "process_lifetime_peak_rss_bytes": 87478272
+        }
+      }
+    },
+    {
+      "name": "e2e_10x_rate_11_6_cps",
+      "workload_mode": "paced_10x_rate",
+      "worker_count": 1,
+      "client_concurrency": 1,
+      "warmup_calls_count": 3,
+      "requested_rate_cps": 11.6,
+      "achieved_submission_rate_cps": 11.59,
+      "calls_submitted": 116,
+      "calls_accepted_201": 116,
+      "calls_completed": 116,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 116,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "startup_and_warmup_seconds": 0.0675,
+      "active_submission_seconds": 10.0128,
+      "queue_drain_seconds": 0.0163,
+      "active_wall_seconds": 10.0291,
+      "teardown_seconds": 0.0039,
+      "total_experiment_wall_seconds": 10.1005,
+      "active_cpu_seconds": 1.9062,
+      "effective_completion_throughput_cps": 11.57,
+      "http_ingest_latency_ms": {
+        "available": true,
+        "count": 116,
+        "min_ms": 4.5796,
+        "mean_ms": 8.1875,
+        "p50": {
+          "value_ms": 6.9886,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 15.6072,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 28.7954,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 32.1416,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 116,
+        "min_ms": 0.0,
+        "mean_ms": 1.0602,
+        "p50": {
+          "value_ms": 0.0417,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 12.8553,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 13.9668,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 14.7718,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 116,
+        "min_ms": 0.0,
+        "mean_ms": 1.0602,
+        "p50": {
+          "value_ms": 0.0417,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 12.8553,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 13.9668,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 14.7718,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 116,
+        "min_ms": 0.764,
+        "mean_ms": 1.4999,
+        "p50": {
+          "value_ms": 1.243,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.6282,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 4.5635,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 4.699,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 116,
+        "min_ms": 0.764,
+        "mean_ms": 1.4999,
+        "p50": {
+          "value_ms": 1.243,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.6282,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 4.5635,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 4.699,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: no fail_job retry backoff cycles executed in this run."
+      },
+      "end_to_end_turnaround_ms": {
+        "available": true,
+        "count": 116,
+        "min_ms": 5.871,
+        "mean_ms": 10.6312,
+        "p50": {
+          "value_ms": 8.2625,
+          "sample_count": 116,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 22.9902,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 41.929,
+          "sample_count": 116,
+          "status": "preliminary"
+        },
+        "max_ms": 46.0608,
+        "sample_convention_note": "Reporting conventions (n=116; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 358058,
+          "peak_bytes": 827788,
+          "delta_current_bytes": 358058
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 87556096,
+          "rss_end_bytes": 88838144,
+          "rss_delta_bytes": 1282048,
+          "observed_peak_rss_bytes": 88838144,
+          "observed_peak_rss_delta_bytes": 1282048,
+          "rss_sample_count": 646,
+          "process_lifetime_peak_rss_bytes": 88838144
+        }
+      }
+    },
+    {
+      "name": "e2e_concurrent_burst",
+      "workload_mode": "concurrent_burst",
+      "worker_count": 1,
+      "client_concurrency": 8,
+      "warmup_calls_count": 3,
+      "requested_rate_cps": null,
+      "achieved_submission_rate_cps": 170.12,
+      "calls_submitted": 150,
+      "calls_accepted_201": 150,
+      "calls_completed": 150,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 150,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "startup_and_warmup_seconds": 0.0772,
+      "active_submission_seconds": 0.8817,
+      "queue_drain_seconds": 0.2248,
+      "active_wall_seconds": 1.1066,
+      "teardown_seconds": 0.0041,
+      "total_experiment_wall_seconds": 1.1879,
+      "active_cpu_seconds": 1.1406,
+      "effective_completion_throughput_cps": 135.56,
+      "http_ingest_latency_ms": {
+        "available": true,
+        "count": 150,
+        "min_ms": 3.7617,
+        "mean_ms": 39.226,
+        "p50": {
+          "value_ms": 11.7967,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 136.9527,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 716.2386,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 773.3257,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 150,
+        "min_ms": 5.8786,
+        "mean_ms": 458.1239,
+        "p50": {
+          "value_ms": 532.4172,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 587.5914,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 589.9155,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 592.6366,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 150,
+        "min_ms": 5.8786,
+        "mean_ms": 458.1239,
+        "p50": {
+          "value_ms": 532.4172,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 587.5914,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 589.9155,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 592.6366,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 150,
+        "min_ms": 0.655,
+        "mean_ms": 6.1913,
+        "p50": {
+          "value_ms": 1.6455,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.5827,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 54.5164,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 545.989,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 150,
+        "min_ms": 0.655,
+        "mean_ms": 6.1913,
+        "p50": {
+          "value_ms": 1.6455,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.5827,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 54.5164,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 545.989,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: no fail_job retry backoff cycles executed in this run."
+      },
+      "end_to_end_turnaround_ms": {
+        "available": true,
+        "count": 150,
+        "min_ms": 55.4179,
+        "mean_ms": 503.8961,
+        "p50": {
+          "value_ms": 568.7746,
+          "sample_count": 150,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 601.3453,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 731.1306,
+          "sample_count": 150,
+          "status": "preliminary"
+        },
+        "max_ms": 786.9138,
+        "sample_convention_note": "Reporting conventions (n=150; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 800115,
+          "peak_bytes": 1540481,
+          "delta_current_bytes": 800115
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 88633344,
+          "rss_end_bytes": 94351360,
+          "rss_delta_bytes": 5718016,
+          "observed_peak_rss_bytes": 94351360,
+          "observed_peak_rss_delta_bytes": 5718016,
+          "rss_sample_count": 72,
+          "process_lifetime_peak_rss_bytes": 94351360
+        }
+      }
+    },
+    {
+      "name": "e2e_retry_and_lease_recovery",
+      "workload_mode": "retry_and_lease_recovery",
+      "worker_count": 1,
+      "client_concurrency": 1,
+      "warmup_calls_count": 3,
+      "requested_rate_cps": null,
+      "achieved_submission_rate_cps": 112.81,
+      "calls_submitted": 18,
+      "calls_accepted_201": 18,
+      "calls_completed": 18,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 18,
+      "total_retry_attempts": 18,
+      "recovered_expired_leases": 6,
+      "startup_and_warmup_seconds": 0.0662,
+      "active_submission_seconds": 0.1596,
+      "queue_drain_seconds": 0.062,
+      "active_wall_seconds": 0.2216,
+      "teardown_seconds": 0.0033,
+      "total_experiment_wall_seconds": 0.2911,
+      "active_cpu_seconds": 0.125,
+      "effective_completion_throughput_cps": 81.24,
+      "http_ingest_latency_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 4.1826,
+        "mean_ms": 8.511,
+        "p50": {
+          "value_ms": 7.5962,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 16.3848,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 20.7928,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 21.8948,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.0,
+        "mean_ms": 3.3936,
+        "p50": {
+          "value_ms": 0.9749,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 13.8299,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 15.3049,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 15.6736,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 32.3798,
+        "mean_ms": 67.3598,
+        "p50": {
+          "value_ms": 47.05,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 127.0352,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 128.8238,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 129.271,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.681,
+        "mean_ms": 2.0101,
+        "p50": {
+          "value_ms": 1.0955,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 4.3454,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 14.0171,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 16.435,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 12,
+        "min_ms": 0.887,
+        "mean_ms": 1.1869,
+        "p50": {
+          "value_ms": 1.074,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 1.829,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 2.141,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "max_ms": 2.219,
+        "sample_convention_note": "Reporting conventions (n=12; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": true,
+        "count": 12,
+        "min_ms": 30.5453,
+        "mean_ms": 37.3169,
+        "p50": {
+          "value_ms": 37.4339,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 45.0616,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 48.5682,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "max_ms": 49.4448,
+        "sample_convention_note": "Reporting conventions (n=12; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "end_to_end_turnaround_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 40.8096,
+        "mean_ms": 78.2053,
+        "p50": {
+          "value_ms": 56.954,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 139.2399,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 143.4313,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 144.4792,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "memory": {
+        "tracemalloc": {
+          "measurement_scope": "python_heap_allocations_only",
+          "current_bytes": 432884,
+          "peak_bytes": 463996,
+          "delta_current_bytes": 432884
+        },
+        "process_memory": {
+          "measurement_source": "windows_GetProcessMemoryInfo",
+          "measurement_scope": "sampled_current_working_set_per_phase",
+          "rss_start_bytes": 90705920,
+          "rss_end_bytes": 91242496,
+          "rss_delta_bytes": 536576,
+          "observed_peak_rss_bytes": 91242496,
+          "observed_peak_rss_delta_bytes": 536576,
+          "rss_sample_count": 15,
+          "process_lifetime_peak_rss_bytes": 94351360
+        }
+      }
+    }
+  ],
+  "notes": [
+    "100,000 calls/day (~1.16 calls/sec) is a workload design baseline target, not a verified multi-node production SLA.",
+    "End-to-end workloads run in-process via FastAPI TestClient against isolated temporary SQLite files with 1 AuditWorker; external TCP/TLS overhead is outside scope.",
+    "tracemalloc metrics track Python heap allocations only and are isolated from sampled per-phase OS WorkingSetSize (RSS) measurements.",
+    "Percentile status labels reflect sample-count reporting conventions only and do not constitute confidence intervals or mathematical adequacy guarantees."
+  ]
+}

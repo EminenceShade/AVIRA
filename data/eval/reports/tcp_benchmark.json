@@ -1,0 +1,5252 @@
+{
+  "environment": {
+    "generated_at": "2026-12-06T06:57:58.706008Z",
+    "python_version": "3.14.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "sqlite_version": "3.50.4",
+    "cpu_count": 28,
+    "engine_version": "0.1.2",
+    "policy_hash": "0a720b5631810641dced88a83a29ddd8bd81b4c9430e9eee83fba0b49322d26e",
+    "workload_seed": 20261207,
+    "target_baseline_calls_per_day": 100000,
+    "target_baseline_avg_calls_per_sec": 1.1574
+  },
+  "config": {
+    "seed": 20261207,
+    "warmup_calls": 6,
+    "profile_a_rate_cps": 1.1574,
+    "profile_a_calls": 120,
+    "profile_b1_rate_cps": 11.6,
+    "profile_b1_calls": 350,
+    "profile_b2_mixed_calls": 300,
+    "burst_baseline_calls": 24,
+    "burst_baseline_concurrency": 4,
+    "burst_large_calls": 300,
+    "burst_large_concurrency": 8,
+    "stress_1_rate_cps": 30.0,
+    "stress_1_calls": 300,
+    "stress_2_rate_cps": 60.0,
+    "stress_2_calls": 300,
+    "retry_calls": 12,
+    "retry_expired_lease_calls": 6,
+    "worker_poll_interval_seconds": 0.01,
+    "lease_duration_seconds": 10.0,
+    "base_backoff_seconds": 0.05,
+    "retry_pre_fail_delay_ms": 40.0
+  },
+  "workloads": [
+    {
+      "name": "tcp_profile_a_target_1_16_cps",
+      "workload_mode": "paced_target_rate",
+      "arrival_model": "open_model_paced",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 128,
+      "requested_rate_cps": 1.1574,
+      "scheduled_arrivals": 120,
+      "attempted_arrivals": 120,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 120,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 120,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 120,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 102.825,
+      "queue_drain_seconds": 0.002,
+      "active_wall_seconds": 102.827,
+      "achieved_ingest_throughput_cps": 1.17,
+      "effective_completion_throughput_cps": 1.17,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 0.0358,
+        "mean_ms": 7.2152,
+        "p50": {
+          "value_ms": 7.4422,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 14.0802,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 14.9494,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 14.9944,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 3.1047,
+        "mean_ms": 4.839,
+        "p50": {
+          "value_ms": 4.7991,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 6.2946,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 7.2742,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 8.1953,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 1.2226,
+        "mean_ms": 2.3433,
+        "p50": {
+          "value_ms": 2.5442,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 3.1078,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 3.7771,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 5.2614,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 0.3263,
+        "mean_ms": 0.7707,
+        "p50": {
+          "value_ms": 0.7174,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2278,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 1.6155,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 2.3886,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 0.3263,
+        "mean_ms": 0.7707,
+        "p50": {
+          "value_ms": 0.7174,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2278,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 1.6155,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 2.3886,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 0.522,
+        "mean_ms": 0.8821,
+        "p50": {
+          "value_ms": 0.859,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2584,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 1.459,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 1.498,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 120,
+        "min_ms": 0.522,
+        "mean_ms": 0.8821,
+        "p50": {
+          "value_ms": 0.859,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2584,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 1.459,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 1.498,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 3.507,
+        "mean_ms": 5.4839,
+        "p50": {
+          "value_ms": 5.4343,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 7.0311,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 8.065,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 9.0127,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 120,
+        "min_ms": 3.5428,
+        "mean_ms": 12.6991,
+        "p50": {
+          "value_ms": 13.1732,
+          "sample_count": 120,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 19.7651,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "p99": {
+          "value_ms": 21.0927,
+          "sample_count": 120,
+          "status": "preliminary"
+        },
+        "max_ms": 21.6615,
+        "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.2918,
+          "mean_ms": 1.0403,
+          "p50": {
+            "value_ms": 1.3617,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.6806,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 1.8799,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 2.3785,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.2331,
+          "mean_ms": 0.6733,
+          "p50": {
+            "value_ms": 0.62,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.1145,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 1.4033,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 2.3439,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.0464,
+          "mean_ms": 0.0917,
+          "p50": {
+            "value_ms": 0.0616,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2713,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 0.4241,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 0.503,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.0739,
+          "mean_ms": 0.1326,
+          "p50": {
+            "value_ms": 0.106,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.3117,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 0.4107,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 0.4897,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.194,
+          "mean_ms": 0.3727,
+          "p50": {
+            "value_ms": 0.3491,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.5664,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 0.8886,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 0.9494,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.1549,
+          "mean_ms": 0.281,
+          "p50": {
+            "value_ms": 0.2646,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4112,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 0.531,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 0.9291,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.1132,
+          "mean_ms": 0.1659,
+          "p50": {
+            "value_ms": 0.1533,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2509,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 0.2872,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 0.3501,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 0.5184,
+          "mean_ms": 0.878,
+          "p50": {
+            "value_ms": 0.8553,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.2547,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 1.4551,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 1.4943,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 120,
+          "min_ms": 1.2176,
+          "mean_ms": 1.7171,
+          "p50": {
+            "value_ms": 1.6665,
+            "sample_count": 120,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 2.2431,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "p99": {
+            "value_ms": 2.4285,
+            "sample_count": 120,
+            "status": "preliminary"
+          },
+          "max_ms": 3.2845,
+          "sample_convention_note": "Reporting conventions (n=120; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=preliminary (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 8684,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 1.4375,
+        "rss_start_bytes": 70701056,
+        "rss_end_bytes": 71913472,
+        "rss_delta_bytes": 1212416,
+        "observed_peak_rss_bytes": 71913472,
+        "rss_sample_count": 6597,
+        "lifetime_peak_rss_bytes": 71913472
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 3.2188,
+        "rss_start_bytes": 106508288,
+        "rss_end_bytes": 107978752,
+        "rss_delta_bytes": 1470464,
+        "observed_peak_rss_bytes": 108027904,
+        "rss_sample_count": 6597,
+        "lifetime_peak_rss_bytes": 108036096
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 856064,
+        "wal_bytes_active": 4140632,
+        "wal_bytes_observed_peak": 4140632,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 5029464,
+        "db_bytes_after_close": 974848,
+        "wal_bytes_after_close": 0,
+        "calls_count": 120,
+        "completed_jobs": 120,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 120,
+        "findings_count": 120,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 120,
+        "calls_stored": 120,
+        "completed_jobs": 120,
+        "audit_runs_stored": 120,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 120,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_b1_peak_10x_11_6_cps",
+      "workload_mode": "paced_10x_rate",
+      "arrival_model": "open_model_paced",
+      "payload_distribution": "standard_8_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 256,
+      "requested_rate_cps": 11.6,
+      "scheduled_arrivals": 350,
+      "attempted_arrivals": 350,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 350,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 350,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 350,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 30.0978,
+      "queue_drain_seconds": 0.0024,
+      "active_wall_seconds": 30.1002,
+      "achieved_ingest_throughput_cps": 11.63,
+      "effective_completion_throughput_cps": 11.63,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 0.0312,
+        "mean_ms": 7.2215,
+        "p50": {
+          "value_ms": 7.3164,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 14.1253,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 14.9852,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 15.5156,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 2.8395,
+        "mean_ms": 4.1913,
+        "p50": {
+          "value_ms": 4.1592,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 5.1187,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 5.7387,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 7.5514,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 1.1767,
+        "mean_ms": 1.6862,
+        "p50": {
+          "value_ms": 1.6481,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.1138,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 3.0471,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 4.8107,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 0.304,
+        "mean_ms": 0.789,
+        "p50": {
+          "value_ms": 0.7934,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.0987,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.1983,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 1.2211,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 0.304,
+        "mean_ms": 0.789,
+        "p50": {
+          "value_ms": 0.7934,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.0987,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.1983,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 1.2211,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 0.539,
+        "mean_ms": 0.8214,
+        "p50": {
+          "value_ms": 0.787,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.1054,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.4055,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 2.949,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 350,
+        "min_ms": 0.539,
+        "mean_ms": 0.8214,
+        "p50": {
+          "value_ms": 0.787,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.1054,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.4055,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 2.949,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 3.2992,
+        "mean_ms": 4.8194,
+        "p50": {
+          "value_ms": 4.803,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 5.9447,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 6.7486,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 8.7815,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 350,
+        "min_ms": 3.3304,
+        "mean_ms": 12.0409,
+        "p50": {
+          "value_ms": 11.9111,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 19.18,
+          "sample_count": 350,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 20.0988,
+          "sample_count": 350,
+          "status": "preliminary"
+        },
+        "max_ms": 22.566,
+        "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.2871,
+          "mean_ms": 0.4707,
+          "p50": {
+            "value_ms": 0.4456,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6049,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.7387,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 2.2105,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.2452,
+          "mean_ms": 0.7141,
+          "p50": {
+            "value_ms": 0.7158,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.0038,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.1079,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 1.1347,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.0466,
+          "mean_ms": 0.0825,
+          "p50": {
+            "value_ms": 0.0628,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2106,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.373,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 0.5013,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.0772,
+          "mean_ms": 0.1203,
+          "p50": {
+            "value_ms": 0.1033,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2216,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3173,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 0.3944,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.226,
+          "mean_ms": 0.3076,
+          "p50": {
+            "value_ms": 0.3006,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.3874,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.4489,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 0.6059,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.1562,
+          "mean_ms": 0.3067,
+          "p50": {
+            "value_ms": 0.2861,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4324,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.5353,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 2.3889,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.1194,
+          "mean_ms": 0.189,
+          "p50": {
+            "value_ms": 0.1674,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2702,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3928,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 1.6238,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 0.535,
+          "mean_ms": 0.817,
+          "p50": {
+            "value_ms": 0.7818,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.1014,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.4017,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 2.9447,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 350,
+          "min_ms": 1.1889,
+          "mean_ms": 1.72,
+          "p50": {
+            "value_ms": 1.6906,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 2.0779,
+            "sample_count": 350,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 3.1242,
+            "sample_count": 350,
+            "status": "preliminary"
+          },
+          "max_ms": 4.1448,
+          "sample_convention_note": "Reporting conventions (n=350; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 5788,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.6719,
+        "rss_start_bytes": 70311936,
+        "rss_end_bytes": 72192000,
+        "rss_delta_bytes": 1880064,
+        "observed_peak_rss_bytes": 72192000,
+        "rss_sample_count": 1933,
+        "lifetime_peak_rss_bytes": 72192000
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 1.0625,
+        "rss_start_bytes": 110501888,
+        "rss_end_bytes": 110813184,
+        "rss_delta_bytes": 311296,
+        "observed_peak_rss_bytes": 110882816,
+        "rss_sample_count": 1933,
+        "lifetime_peak_rss_bytes": 111890432
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2146304,
+        "wal_bytes_active": 4173592,
+        "wal_bytes_observed_peak": 4173592,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6352664,
+        "db_bytes_after_close": 2199552,
+        "wal_bytes_after_close": 0,
+        "calls_count": 350,
+        "completed_jobs": 350,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 350,
+        "findings_count": 350,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 350,
+        "calls_stored": 350,
+        "completed_jobs": 350,
+        "audit_runs_stored": 350,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 350,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_b2_mixed_10x_11_6_cps",
+      "workload_mode": "paced_10x_mixed",
+      "arrival_model": "open_model_paced",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 256,
+      "requested_rate_cps": 11.6,
+      "scheduled_arrivals": 300,
+      "attempted_arrivals": 300,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 300,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 300,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 300,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 25.7908,
+      "queue_drain_seconds": 0.0023,
+      "active_wall_seconds": 25.7932,
+      "achieved_ingest_throughput_cps": 11.63,
+      "effective_completion_throughput_cps": 11.63,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.0322,
+        "mean_ms": 7.2811,
+        "p50": {
+          "value_ms": 7.2429,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 14.1893,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 14.648,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 15.1436,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.8275,
+        "mean_ms": 3.9533,
+        "p50": {
+          "value_ms": 3.8448,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 4.9867,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 5.72,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 6.5674,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 1.1857,
+        "mean_ms": 1.6402,
+        "p50": {
+          "value_ms": 1.5766,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.2349,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 2.8488,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 3.844,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.3028,
+        "mean_ms": 0.7501,
+        "p50": {
+          "value_ms": 0.7439,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 0.9948,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.0672,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 1.6532,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.3028,
+        "mean_ms": 0.7501,
+        "p50": {
+          "value_ms": 0.7439,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 0.9948,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.0672,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 1.6532,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.522,
+        "mean_ms": 0.8707,
+        "p50": {
+          "value_ms": 0.8085,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3142,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.8166,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 2.534,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.522,
+        "mean_ms": 0.8707,
+        "p50": {
+          "value_ms": 0.8085,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3142,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.8166,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 2.534,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 3.3215,
+        "mean_ms": 4.6286,
+        "p50": {
+          "value_ms": 4.4741,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 5.9528,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 7.0062,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 7.6852,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 3.5057,
+        "mean_ms": 11.9096,
+        "p50": {
+          "value_ms": 11.7459,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 19.0593,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 19.9319,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 20.7162,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2823,
+          "mean_ms": 0.4455,
+          "p50": {
+            "value_ms": 0.421,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.604,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.5191,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 2.1814,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2467,
+          "mean_ms": 0.6743,
+          "p50": {
+            "value_ms": 0.6734,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.9077,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.9653,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.5773,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0457,
+          "mean_ms": 0.0777,
+          "p50": {
+            "value_ms": 0.0612,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.1547,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.4005,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.4982,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0803,
+          "mean_ms": 0.1225,
+          "p50": {
+            "value_ms": 0.1006,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2527,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.4361,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.704,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1897,
+          "mean_ms": 0.3728,
+          "p50": {
+            "value_ms": 0.3358,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6815,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.929,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.1613,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1561,
+          "mean_ms": 0.2936,
+          "p50": {
+            "value_ms": 0.2673,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4292,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.6516,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.7467,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1137,
+          "mean_ms": 0.1726,
+          "p50": {
+            "value_ms": 0.1504,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2691,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3435,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 2.142,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.5192,
+          "mean_ms": 0.8666,
+          "p50": {
+            "value_ms": 0.8046,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.3094,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.8109,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 2.5301,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 1.1955,
+          "mean_ms": 1.7135,
+          "p50": {
+            "value_ms": 1.6449,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 2.2095,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 3.0694,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 3.9223,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 15408,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 1.3125,
+        "rss_start_bytes": 70176768,
+        "rss_end_bytes": 72654848,
+        "rss_delta_bytes": 2478080,
+        "observed_peak_rss_bytes": 72654848,
+        "rss_sample_count": 1658,
+        "lifetime_peak_rss_bytes": 72654848
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.8906,
+        "rss_start_bytes": 112959488,
+        "rss_end_bytes": 113582080,
+        "rss_delta_bytes": 622592,
+        "observed_peak_rss_bytes": 113639424,
+        "rss_sample_count": 1658,
+        "lifetime_peak_rss_bytes": 116199424
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2158592,
+        "wal_bytes_active": 4173592,
+        "wal_bytes_observed_peak": 4173592,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6364952,
+        "db_bytes_after_close": 2371584,
+        "wal_bytes_after_close": 0,
+        "calls_count": 300,
+        "completed_jobs": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 300,
+        "findings_count": 300,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 300,
+        "calls_stored": 300,
+        "completed_jobs": 300,
+        "audit_runs_stored": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 300,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_b3_burst_24_baseline_comp",
+      "workload_mode": "concurrent_burst_24",
+      "arrival_model": "concurrent_burst",
+      "payload_distribution": "standard_8_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 4,
+      "requested_rate_cps": null,
+      "scheduled_arrivals": 24,
+      "attempted_arrivals": 24,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 24,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 24,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 24,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 0.1586,
+      "queue_drain_seconds": 0.0317,
+      "active_wall_seconds": 0.1903,
+      "achieved_ingest_throughput_cps": 151.32,
+      "effective_completion_throughput_cps": 126.14,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.0702,
+        "mean_ms": 22.1314,
+        "p50": {
+          "value_ms": 21.1542,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 60.9192,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 67.6581,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 68.246,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 2.5472,
+        "mean_ms": 18.7629,
+        "p50": {
+          "value_ms": 4.1638,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 90.3255,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 119.8699,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 127.2351,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 1.1113,
+        "mean_ms": 16.344,
+        "p50": {
+          "value_ms": 2.2854,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 88.3743,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 117.4327,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 124.6734,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.3981,
+        "mean_ms": 17.4398,
+        "p50": {
+          "value_ms": 19.8779,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 26.2095,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 26.7775,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 26.938,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.3981,
+        "mean_ms": 17.4398,
+        "p50": {
+          "value_ms": 19.8779,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 26.2095,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 26.7775,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 26.938,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.421,
+        "mean_ms": 1.656,
+        "p50": {
+          "value_ms": 0.65,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 1.012,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 18.8599,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 24.186,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.421,
+        "mean_ms": 1.656,
+        "p50": {
+          "value_ms": 0.65,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 1.012,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 18.8599,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 24.186,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 7.7,
+        "mean_ms": 36.6935,
+        "p50": {
+          "value_ms": 26.7071,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 103.0876,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 134.7762,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 142.1339,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 7.7702,
+        "mean_ms": 58.8248,
+        "p50": {
+          "value_ms": 46.3461,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 135.6777,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 166.3555,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 173.4795,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.265,
+          "mean_ms": 14.7366,
+          "p50": {
+            "value_ms": 0.8079,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 87.0521,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 115.9583,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 123.1677,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1295,
+          "mean_ms": 2.173,
+          "p50": {
+            "value_ms": 0.2051,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 15.5554,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 15.9264,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 16.0334,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.0299,
+          "mean_ms": 0.0482,
+          "p50": {
+            "value_ms": 0.043,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.0653,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.0881,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.0947,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.0589,
+          "mean_ms": 0.0909,
+          "p50": {
+            "value_ms": 0.0763,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.1711,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.2384,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.256,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1894,
+          "mean_ms": 0.2776,
+          "p50": {
+            "value_ms": 0.2671,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.3562,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.3988,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.4112,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1399,
+          "mean_ms": 1.2364,
+          "p50": {
+            "value_ms": 0.2375,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.5063,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 18.2693,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 23.574,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1175,
+          "mean_ms": 0.3444,
+          "p50": {
+            "value_ms": 0.1686,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.8523,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 2.8703,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 3.4441,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.4181,
+          "mean_ms": 1.6531,
+          "p50": {
+            "value_ms": 0.6475,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 1.0084,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 18.8567,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 24.183,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.6651,
+          "mean_ms": 4.1704,
+          "p50": {
+            "value_ms": 1.041,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 17.0781,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 23.749,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 25.7272,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 15588,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.0781,
+        "rss_start_bytes": 70266880,
+        "rss_end_bytes": 71536640,
+        "rss_delta_bytes": 1269760,
+        "observed_peak_rss_bytes": 71536640,
+        "rss_sample_count": 14,
+        "lifetime_peak_rss_bytes": 71536640
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.0312,
+        "rss_start_bytes": 115552256,
+        "rss_end_bytes": 115671040,
+        "rss_delta_bytes": 118784,
+        "observed_peak_rss_bytes": 115736576,
+        "rss_sample_count": 14,
+        "lifetime_peak_rss_bytes": 117792768
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 4096,
+        "wal_bytes_active": 3452592,
+        "wal_bytes_observed_peak": 3452592,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 3489456,
+        "db_bytes_after_close": 258048,
+        "wal_bytes_after_close": 0,
+        "calls_count": 24,
+        "completed_jobs": 24,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 24,
+        "findings_count": 24,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 24,
+        "calls_stored": 24,
+        "completed_jobs": 24,
+        "audit_runs_stored": 24,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 24,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 8,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_b4_burst_300_conc8",
+      "workload_mode": "concurrent_burst_300",
+      "arrival_model": "concurrent_burst",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 8,
+      "requested_rate_cps": null,
+      "scheduled_arrivals": 300,
+      "attempted_arrivals": 300,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 300,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 300,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 300,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 0.9286,
+      "queue_drain_seconds": 0.0939,
+      "active_wall_seconds": 1.0224,
+      "achieved_ingest_throughput_cps": 323.08,
+      "effective_completion_throughput_cps": 293.42,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.5705,
+        "mean_ms": 324.6972,
+        "p50": {
+          "value_ms": 332.6077,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 583.0857,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 601.124,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 606.7073,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.0992,
+        "mean_ms": 18.4713,
+        "p50": {
+          "value_ms": 3.3369,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 79.8539,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 333.9526,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 767.2424,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.8132,
+        "mean_ms": 16.4373,
+        "p50": {
+          "value_ms": 1.5706,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 78.3672,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 332.6057,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 761.9024,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.514,
+        "mean_ms": 470.1045,
+        "p50": {
+          "value_ms": 472.773,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 599.589,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 629.8706,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 630.8412,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.514,
+        "mean_ms": 470.1045,
+        "p50": {
+          "value_ms": 472.773,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 599.589,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 629.8706,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 630.8412,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.39,
+        "mean_ms": 0.8464,
+        "p50": {
+          "value_ms": 0.6265,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3225,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 4.1698,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 16.672,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.39,
+        "mean_ms": 0.8464,
+        "p50": {
+          "value_ms": 0.6265,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3225,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 4.1698,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 16.672,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 3.1623,
+        "mean_ms": 490.1023,
+        "p50": {
+          "value_ms": 484.3741,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 607.6736,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 641.749,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 781.9117,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 7.2692,
+        "mean_ms": 814.7995,
+        "p50": {
+          "value_ms": 822.759,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 994.6069,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1007.4159,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 1010.2967,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1931,
+          "mean_ms": 14.9135,
+          "p50": {
+            "value_ms": 0.4095,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 76.769,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 331.3216,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 760.4761,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.125,
+          "mean_ms": 0.2944,
+          "p50": {
+            "value_ms": 0.1614,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.3051,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.6349,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 32.1773,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0265,
+          "mean_ms": 0.0498,
+          "p50": {
+            "value_ms": 0.042,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.0642,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.1034,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.481,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0567,
+          "mean_ms": 0.0787,
+          "p50": {
+            "value_ms": 0.0729,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.1029,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.2023,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.471,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1632,
+          "mean_ms": 0.3295,
+          "p50": {
+            "value_ms": 0.2868,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6333,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.9798,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.0753,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1266,
+          "mean_ms": 0.3854,
+          "p50": {
+            "value_ms": 0.2069,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.3487,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 2.4704,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 16.2195,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1096,
+          "mean_ms": 2.1242,
+          "p50": {
+            "value_ms": 0.1454,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2639,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.0486,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 548.4753,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.3869,
+          "mean_ms": 0.8433,
+          "p50": {
+            "value_ms": 0.6232,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.3169,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 4.1664,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 16.6681,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.6514,
+          "mean_ms": 3.2619,
+          "p50": {
+            "value_ms": 0.9552,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.7485,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 17.1608,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 550.1443,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 21244,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.8281,
+        "rss_start_bytes": 70586368,
+        "rss_end_bytes": 76591104,
+        "rss_delta_bytes": 6004736,
+        "observed_peak_rss_bytes": 76591104,
+        "rss_sample_count": 67,
+        "lifetime_peak_rss_bytes": 76591104
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.375,
+        "rss_start_bytes": 115916800,
+        "rss_end_bytes": 117542912,
+        "rss_delta_bytes": 1626112,
+        "observed_peak_rss_bytes": 117604352,
+        "rss_sample_count": 67,
+        "lifetime_peak_rss_bytes": 117792768
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2326528,
+        "wal_bytes_active": 4227152,
+        "wal_bytes_observed_peak": 4227152,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6586448,
+        "db_bytes_after_close": 2371584,
+        "wal_bytes_after_close": 0,
+        "calls_count": 300,
+        "completed_jobs": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 300,
+        "findings_count": 300,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 300,
+        "calls_stored": 300,
+        "completed_jobs": 300,
+        "audit_runs_stored": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 300,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_c1_stress_30_cps",
+      "workload_mode": "open_model_stress_30_cps",
+      "arrival_model": "open_model_paced",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 256,
+      "requested_rate_cps": 30.0,
+      "scheduled_arrivals": 300,
+      "attempted_arrivals": 300,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 300,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 300,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 300,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 9.9722,
+      "queue_drain_seconds": 0.0023,
+      "active_wall_seconds": 9.9744,
+      "achieved_ingest_throughput_cps": 30.08,
+      "effective_completion_throughput_cps": 30.08,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.0271,
+        "mean_ms": 7.1793,
+        "p50": {
+          "value_ms": 7.1009,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 14.2518,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 15.0259,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 16.1463,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.4749,
+        "mean_ms": 3.9444,
+        "p50": {
+          "value_ms": 3.9137,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 4.8495,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 5.2238,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 6.3924,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 1.1465,
+        "mean_ms": 1.6339,
+        "p50": {
+          "value_ms": 1.5813,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.1879,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 2.6373,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 3.383,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.3252,
+        "mean_ms": 0.7293,
+        "p50": {
+          "value_ms": 0.7071,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.0274,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.1182,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 2.0314,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.3252,
+        "mean_ms": 0.7293,
+        "p50": {
+          "value_ms": 0.7071,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.0274,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.1182,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 2.0314,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.492,
+        "mean_ms": 0.8709,
+        "p50": {
+          "value_ms": 0.8125,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2889,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.7156,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 3.101,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.492,
+        "mean_ms": 0.8709,
+        "p50": {
+          "value_ms": 0.8125,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.2889,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 1.7156,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 3.101,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.9973,
+        "mean_ms": 4.58,
+        "p50": {
+          "value_ms": 4.518,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 5.8565,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 6.5789,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 6.9983,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 3.0244,
+        "mean_ms": 11.7593,
+        "p50": {
+          "value_ms": 11.5739,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 19.1397,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 20.3184,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 21.2596,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2552,
+          "mean_ms": 0.4176,
+          "p50": {
+            "value_ms": 0.3903,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.544,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.6256,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 2.2308,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2339,
+          "mean_ms": 0.6587,
+          "p50": {
+            "value_ms": 0.6418,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.9637,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.0603,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.9343,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0444,
+          "mean_ms": 0.0796,
+          "p50": {
+            "value_ms": 0.0624,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2133,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3008,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.4759,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0741,
+          "mean_ms": 0.1182,
+          "p50": {
+            "value_ms": 0.0938,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.258,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3199,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.4273,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1847,
+          "mean_ms": 0.3694,
+          "p50": {
+            "value_ms": 0.3197,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.7162,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.9173,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 2.4844,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.15,
+          "mean_ms": 0.2997,
+          "p50": {
+            "value_ms": 0.269,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4399,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.5849,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.7583,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1129,
+          "mean_ms": 0.1622,
+          "p50": {
+            "value_ms": 0.1464,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2544,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3201,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.8614,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.4893,
+          "mean_ms": 0.867,
+          "p50": {
+            "value_ms": 0.8091,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.2844,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.7117,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 3.0977,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 1.1718,
+          "mean_ms": 1.6879,
+          "p50": {
+            "value_ms": 1.6345,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 2.1649,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 2.8283,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 3.6808,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 22256,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 1.3906,
+        "rss_start_bytes": 70393856,
+        "rss_end_bytes": 72744960,
+        "rss_delta_bytes": 2351104,
+        "observed_peak_rss_bytes": 72744960,
+        "rss_sample_count": 642,
+        "lifetime_peak_rss_bytes": 72744960
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.5,
+        "rss_start_bytes": 118267904,
+        "rss_end_bytes": 118689792,
+        "rss_delta_bytes": 421888,
+        "observed_peak_rss_bytes": 118747136,
+        "rss_sample_count": 642,
+        "lifetime_peak_rss_bytes": 121479168
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2199552,
+        "wal_bytes_active": 4161232,
+        "wal_bytes_observed_peak": 4161232,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6393552,
+        "db_bytes_after_close": 2408448,
+        "wal_bytes_after_close": 0,
+        "calls_count": 300,
+        "completed_jobs": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 300,
+        "findings_count": 300,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 300,
+        "calls_stored": 300,
+        "completed_jobs": 300,
+        "audit_runs_stored": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 300,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_c2_saturation_60_cps",
+      "workload_mode": "open_model_saturation_60_cps",
+      "arrival_model": "open_model_paced",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 256,
+      "requested_rate_cps": 60.0,
+      "scheduled_arrivals": 300,
+      "attempted_arrivals": 300,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 300,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 300,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 300,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 4.9989,
+      "queue_drain_seconds": 0.0329,
+      "active_wall_seconds": 5.0319,
+      "achieved_ingest_throughput_cps": 60.01,
+      "effective_completion_throughput_cps": 59.62,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.0175,
+        "mean_ms": 6.0704,
+        "p50": {
+          "value_ms": 5.6436,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 13.9159,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 14.9789,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 25.5544,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.3865,
+        "mean_ms": 3.7683,
+        "p50": {
+          "value_ms": 3.1098,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 5.1741,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 15.8153,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 39.289,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.9482,
+        "mean_ms": 1.7865,
+        "p50": {
+          "value_ms": 1.2812,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 2.4712,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 13.6067,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 31.2701,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.2859,
+        "mean_ms": 1.0479,
+        "p50": {
+          "value_ms": 0.6375,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.1804,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 14.2052,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 28.2887,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.2859,
+        "mean_ms": 1.0479,
+        "p50": {
+          "value_ms": 0.6375,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.1804,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 14.2052,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 28.2887,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.49,
+        "mean_ms": 0.8461,
+        "p50": {
+          "value_ms": 0.7235,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3034,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 2.1369,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 14.678,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.49,
+        "mean_ms": 0.8461,
+        "p50": {
+          "value_ms": 0.7235,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3034,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 2.1369,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 14.678,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.8458,
+        "mean_ms": 4.8,
+        "p50": {
+          "value_ms": 3.6505,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 12.4109,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 31.4771,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 47.5803,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.869,
+        "mean_ms": 10.8704,
+        "p50": {
+          "value_ms": 10.0116,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 19.8984,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 35.356,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 52.35,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2058,
+          "mean_ms": 0.7459,
+          "p50": {
+            "value_ms": 0.3211,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.8475,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 12.1712,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 29.5729,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1498,
+          "mean_ms": 0.7929,
+          "p50": {
+            "value_ms": 0.5738,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.9184,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 12.7544,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 16.03,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0388,
+          "mean_ms": 0.0821,
+          "p50": {
+            "value_ms": 0.0573,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.221,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.3097,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.0348,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0685,
+          "mean_ms": 0.0962,
+          "p50": {
+            "value_ms": 0.0822,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.1722,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.2471,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.4676,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1854,
+          "mean_ms": 0.3409,
+          "p50": {
+            "value_ms": 0.2913,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6886,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.9234,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.1074,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.142,
+          "mean_ms": 0.3232,
+          "p50": {
+            "value_ms": 0.2477,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4523,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.3368,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 13.96,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1119,
+          "mean_ms": 0.1717,
+          "p50": {
+            "value_ms": 0.1387,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2834,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.6855,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.506,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.4866,
+          "mean_ms": 0.8424,
+          "p50": {
+            "value_ms": 0.7198,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.2997,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 2.1122,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 14.6742,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.8276,
+          "mean_ms": 1.807,
+          "p50": {
+            "value_ms": 1.4731,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 2.6283,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 14.0888,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 17.5792,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 14828,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.8438,
+        "rss_start_bytes": 70074368,
+        "rss_end_bytes": 73207808,
+        "rss_delta_bytes": 3133440,
+        "observed_peak_rss_bytes": 73207808,
+        "rss_sample_count": 323,
+        "lifetime_peak_rss_bytes": 73207808
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.625,
+        "rss_start_bytes": 119062528,
+        "rss_end_bytes": 117338112,
+        "rss_delta_bytes": -1724416,
+        "observed_peak_rss_bytes": 119496704,
+        "rss_sample_count": 324,
+        "lifetime_peak_rss_bytes": 121954304
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2211840,
+        "wal_bytes_active": 4157112,
+        "wal_bytes_observed_peak": 4157112,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6401720,
+        "db_bytes_after_close": 2424832,
+        "wal_bytes_after_close": 0,
+        "calls_count": 300,
+        "completed_jobs": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 300,
+        "findings_count": 300,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 300,
+        "calls_stored": 300,
+        "completed_jobs": 300,
+        "audit_runs_stored": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 300,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "tcp_profile_d_retry_and_lease_recovery",
+      "workload_mode": "retry_and_lease_recovery",
+      "arrival_model": "retry_and_stale_lease",
+      "payload_distribution": "standard_8_events",
+      "policy_caching_enabled": false,
+      "worker_count": 1,
+      "client_max_in_flight": 1,
+      "requested_rate_cps": null,
+      "scheduled_arrivals": 18,
+      "attempted_arrivals": 18,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 18,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 18,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 18,
+      "total_retry_attempts": 18,
+      "recovered_expired_leases": 6,
+      "active_submission_seconds": 0.1848,
+      "queue_drain_seconds": 0.5652,
+      "active_wall_seconds": 0.7501,
+      "achieved_ingest_throughput_cps": 97.39,
+      "effective_completion_throughput_cps": 24.0,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50": {
+          "value_ms": 0.0,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 0.0,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 0.0,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 0.0,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 2.0997,
+        "mean_ms": 3.5015,
+        "p50": {
+          "value_ms": 2.3806,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 8.4402,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 14.3344,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 15.8079,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.8254,
+        "mean_ms": 2.0889,
+        "p50": {
+          "value_ms": 1.0372,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 7.0967,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 12.844,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 14.2808,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 1.047,
+        "mean_ms": 160.3089,
+        "p50": {
+          "value_ms": 125.0905,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 417.9747,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 434.9952,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 439.2503,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 134.8151,
+        "mean_ms": 390.9878,
+        "p50": {
+          "value_ms": 509.5923,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 524.8037,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 530.1007,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 531.425,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.419,
+        "mean_ms": 1.7314,
+        "p50": {
+          "value_ms": 0.6695,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 5.0568,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 14.2586,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 16.559,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 18,
+        "min_ms": 0.419,
+        "mean_ms": 28.6283,
+        "p50": {
+          "value_ms": 40.859,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 41.3444,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 41.9537,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 42.106,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": true,
+        "count": 12,
+        "min_ms": 51.4902,
+        "mean_ms": 235.7275,
+        "p50": {
+          "value_ms": 232.4874,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 430.2147,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 447.7156,
+          "sample_count": 12,
+          "status": "exploratory"
+        },
+        "max_ms": 452.0908,
+        "sample_convention_note": "Reporting conventions (n=12; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 139.2686,
+        "mean_ms": 395.5691,
+        "p50": {
+          "value_ms": 511.6399,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 530.5224,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 544.6298,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 548.1567,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 18,
+        "min_ms": 150.0559,
+        "mean_ms": 503.318,
+        "p50": {
+          "value_ms": 668.4441,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 681.7604,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 710.0889,
+          "sample_count": 18,
+          "status": "exploratory"
+        },
+        "max_ms": 717.171,
+        "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.1964,
+          "mean_ms": 1.1903,
+          "p50": {
+            "value_ms": 0.2722,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 4.5762,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 11.6721,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 13.4461,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.3405,
+          "mean_ms": 1.2222,
+          "p50": {
+            "value_ms": 0.4471,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 2.6623,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 11.9265,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 14.2426,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.0326,
+          "mean_ms": 0.0513,
+          "p50": {
+            "value_ms": 0.044,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.1033,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.1187,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 0.1226,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.0589,
+          "mean_ms": 0.0829,
+          "p50": {
+            "value_ms": 0.0769,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.126,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.1652,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 0.175,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.1765,
+          "mean_ms": 0.2659,
+          "p50": {
+            "value_ms": 0.2704,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.3525,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.3569,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 0.358,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.1424,
+          "mean_ms": 1.3279,
+          "p50": {
+            "value_ms": 0.2636,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 4.5637,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 13.8274,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 16.1433,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.1174,
+          "mean_ms": 0.1946,
+          "p50": {
+            "value_ms": 0.1578,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.3912,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.4514,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 0.4665,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 0.4165,
+          "mean_ms": 1.7281,
+          "p50": {
+            "value_ms": 0.6665,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 5.0525,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 14.255,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 16.5556,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 18,
+          "min_ms": 1.0339,
+          "mean_ms": 3.1448,
+          "p50": {
+            "value_ms": 1.2907,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 17.3239,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 17.6501,
+            "sample_count": 18,
+            "status": "exploratory"
+          },
+          "max_ms": 17.7316,
+          "sample_convention_note": "Reporting conventions (n=18; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 12452,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.0312,
+        "rss_start_bytes": 70230016,
+        "rss_end_bytes": 70836224,
+        "rss_delta_bytes": 606208,
+        "observed_peak_rss_bytes": 70836224,
+        "rss_sample_count": 50,
+        "lifetime_peak_rss_bytes": 70836224
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.0312,
+        "rss_start_bytes": 116600832,
+        "rss_end_bytes": 116637696,
+        "rss_delta_bytes": 36864,
+        "observed_peak_rss_bytes": 116699136,
+        "rss_sample_count": 50,
+        "lifetime_peak_rss_bytes": 121954304
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 4096,
+        "wal_bytes_active": 3184792,
+        "wal_bytes_observed_peak": 3184792,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 3221656,
+        "db_bytes_after_close": 217088,
+        "wal_bytes_after_close": 0,
+        "calls_count": 18,
+        "completed_jobs": 18,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 18,
+        "findings_count": 18,
+        "total_retry_attempts": 18
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 18,
+        "calls_stored": 18,
+        "completed_jobs": 18,
+        "audit_runs_stored": 18,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 18,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 6,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    }
+  ],
+  "ablation_comparisons": [
+    {
+      "name": "ablation_burst_24_cached_policy_only",
+      "workload_mode": "concurrent_burst_24_ablation",
+      "arrival_model": "concurrent_burst",
+      "payload_distribution": "standard_8_events",
+      "policy_caching_enabled": true,
+      "worker_count": 1,
+      "client_max_in_flight": 4,
+      "requested_rate_cps": null,
+      "scheduled_arrivals": 24,
+      "attempted_arrivals": 24,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 24,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 24,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 24,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 0.1066,
+      "queue_drain_seconds": 0.0023,
+      "active_wall_seconds": 0.1089,
+      "achieved_ingest_throughput_cps": 225.11,
+      "effective_completion_throughput_cps": 220.3,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.0815,
+        "mean_ms": 36.5655,
+        "p50": {
+          "value_ms": 43.4785,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 59.2915,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 61.1575,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 61.6457,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 2.7801,
+        "mean_ms": 12.7133,
+        "p50": {
+          "value_ms": 4.0755,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 50.0058,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 69.0079,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 74.5812,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 1.194,
+        "mean_ms": 9.9764,
+        "p50": {
+          "value_ms": 2.0821,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 47.3412,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 63.7788,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 68.3645,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.5475,
+        "mean_ms": 32.634,
+        "p50": {
+          "value_ms": 43.6712,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 54.0619,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 56.6806,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 57.3553,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.5475,
+        "mean_ms": 32.634,
+        "p50": {
+          "value_ms": 43.6712,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 54.0619,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 56.6806,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 57.3553,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.349,
+        "mean_ms": 0.7925,
+        "p50": {
+          "value_ms": 0.581,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 2.027,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 3.2707,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 3.609,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 24,
+        "min_ms": 0.349,
+        "mean_ms": 0.7925,
+        "p50": {
+          "value_ms": 0.581,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 2.027,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 3.2707,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 3.609,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 3.5701,
+        "mean_ms": 45.9074,
+        "p50": {
+          "value_ms": 48.6825,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 86.9991,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 89.738,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 90.1258,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 24,
+        "min_ms": 14.8313,
+        "mean_ms": 82.4729,
+        "p50": {
+          "value_ms": 95.3053,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p95": {
+          "value_ms": 103.994,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "p99": {
+          "value_ms": 106.0498,
+          "sample_count": 24,
+          "status": "exploratory"
+        },
+        "max_ms": 106.6303,
+        "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.3191,
+          "mean_ms": 7.9118,
+          "p50": {
+            "value_ms": 0.6277,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 45.1196,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 58.7501,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 62.2666,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.125,
+          "mean_ms": 1.461,
+          "p50": {
+            "value_ms": 0.1701,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 3.6965,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 19.6528,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 24.2798,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.0279,
+          "mean_ms": 0.0673,
+          "p50": {
+            "value_ms": 0.0357,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.1224,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.4634,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.5647,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.0003,
+          "mean_ms": 0.0006,
+          "p50": {
+            "value_ms": 0.0005,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.0012,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.0012,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.0012,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1724,
+          "mean_ms": 0.2641,
+          "p50": {
+            "value_ms": 0.2382,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 0.3744,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 0.5188,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 0.56,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1332,
+          "mean_ms": 0.4572,
+          "p50": {
+            "value_ms": 0.2515,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 1.4009,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 2.4146,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 2.7005,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.1138,
+          "mean_ms": 1.4551,
+          "p50": {
+            "value_ms": 0.1585,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 1.085,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 23.1028,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 29.6607,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.3462,
+          "mean_ms": 0.7893,
+          "p50": {
+            "value_ms": 0.578,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 2.0197,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 3.2658,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 3.6051,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 24,
+          "min_ms": 0.6687,
+          "mean_ms": 3.7054,
+          "p50": {
+            "value_ms": 0.896,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p95": {
+            "value_ms": 8.1654,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "p99": {
+            "value_ms": 44.6585,
+            "sample_count": 24,
+            "status": "exploratory"
+          },
+          "max_ms": 55.3349,
+          "sample_convention_note": "Reporting conventions (n=24; not statistical guarantees): P50=exploratory (min>=30), P95=exploratory (prelim>=100, min>=300), P99=exploratory (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 6848,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.0469,
+        "rss_start_bytes": 70389760,
+        "rss_end_bytes": 71614464,
+        "rss_delta_bytes": 1224704,
+        "observed_peak_rss_bytes": 71614464,
+        "rss_sample_count": 9,
+        "lifetime_peak_rss_bytes": 71614464
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.0469,
+        "rss_start_bytes": 117223424,
+        "rss_end_bytes": 117325824,
+        "rss_delta_bytes": 102400,
+        "observed_peak_rss_bytes": 117391360,
+        "rss_sample_count": 9,
+        "lifetime_peak_rss_bytes": 121954304
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 4096,
+        "wal_bytes_active": 3460832,
+        "wal_bytes_observed_peak": 3460832,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 3497696,
+        "db_bytes_after_close": 258048,
+        "wal_bytes_after_close": 0,
+        "calls_count": 24,
+        "completed_jobs": 24,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 24,
+        "findings_count": 24,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 24,
+        "calls_stored": 24,
+        "completed_jobs": 24,
+        "audit_runs_stored": 24,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 24,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 8,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    },
+    {
+      "name": "ablation_burst_300_cached_policy_only",
+      "workload_mode": "concurrent_burst_300_ablation",
+      "arrival_model": "concurrent_burst",
+      "payload_distribution": "mixed_6_to_84_events",
+      "policy_caching_enabled": true,
+      "worker_count": 1,
+      "client_max_in_flight": 8,
+      "requested_rate_cps": null,
+      "scheduled_arrivals": 300,
+      "attempted_arrivals": 300,
+      "dropped_arrivals": 0,
+      "calls_accepted_201": 300,
+      "http_non_201_count": 0,
+      "http_error_count": 0,
+      "calls_completed": 300,
+      "calls_failed": 0,
+      "calls_pending_at_end": 0,
+      "total_findings": 300,
+      "total_retry_attempts": 0,
+      "recovered_expired_leases": 0,
+      "active_submission_seconds": 0.9936,
+      "queue_drain_seconds": 0.0331,
+      "active_wall_seconds": 1.0267,
+      "achieved_ingest_throughput_cps": 301.94,
+      "effective_completion_throughput_cps": 292.2,
+      "schedule_lateness_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.5093,
+        "mean_ms": 317.0924,
+        "p50": {
+          "value_ms": 318.5126,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 614.5464,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 637.0074,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 644.3865,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "client_http_ingest_latency_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.1011,
+        "mean_ms": 21.4629,
+        "p50": {
+          "value_ms": 3.182,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 61.1506,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 656.0944,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 991.6276,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "server_http_handler_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.8653,
+        "mean_ms": 19.5056,
+        "p50": {
+          "value_ms": 1.4959,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 59.442,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 654.3768,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 977.4318,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "initial_queue_wait_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.2949,
+        "mean_ms": 372.7791,
+        "p50": {
+          "value_ms": 429.4162,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 479.9235,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 484.7698,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 486.814,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "ingest_to_final_claim_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.2949,
+        "mean_ms": 372.7791,
+        "p50": {
+          "value_ms": 429.4162,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 479.9235,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 484.7698,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 486.814,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "final_attempt_processing_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.302,
+        "mean_ms": 1.8469,
+        "p50": {
+          "value_ms": 0.5475,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3527,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 46.981,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 170.548,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "attempt_processing_ms_total": {
+        "available": true,
+        "count": 300,
+        "min_ms": 0.302,
+        "mean_ms": 1.8469,
+        "p50": {
+          "value_ms": 0.5475,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 1.3527,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 46.981,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 170.548,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "retry_backoff_wait_ms": {
+        "available": false,
+        "count": 0,
+        "min_ms": null,
+        "mean_ms": null,
+        "p50": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p95": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "p99": {
+          "value_ms": null,
+          "sample_count": 0,
+          "status": "unavailable"
+        },
+        "max_ms": null,
+        "sample_convention_note": "Unavailable: zero retry backoff cycles in this run."
+      },
+      "e2e_client_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 2.6866,
+        "mean_ms": 395.3224,
+        "p50": {
+          "value_ms": 439.5994,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 485.2039,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 671.3184,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 1006.5177,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "e2e_scheduled_to_commit_ms": {
+        "available": true,
+        "count": 300,
+        "min_ms": 7.2239,
+        "mean_ms": 712.4148,
+        "p50": {
+          "value_ms": 777.0579,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p95": {
+          "value_ms": 922.579,
+          "sample_count": 300,
+          "status": "minimum_sample_count_met"
+        },
+        "p99": {
+          "value_ms": 933.8993,
+          "sample_count": 300,
+          "status": "preliminary"
+        },
+        "max_ms": 1009.6413,
+        "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+      },
+      "stage_breakdown": {
+        "ingest_sqlite_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2032,
+          "mean_ms": 18.272,
+          "p50": {
+            "value_ms": 0.3461,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 57.4959,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 653.4686,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 972.1905,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "claim_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1246,
+          "mean_ms": 0.8271,
+          "p50": {
+            "value_ms": 0.1626,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.4879,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 3.9178,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 137.6227,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "db_read_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0255,
+          "mean_ms": 0.0428,
+          "p50": {
+            "value_ms": 0.0392,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.0599,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.1214,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.2061,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "yaml_load_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.0003,
+          "mean_ms": 0.0005,
+          "p50": {
+            "value_ms": 0.0005,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.0007,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.0008,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 0.0011,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "policy_eval_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1446,
+          "mean_ms": 0.3279,
+          "p50": {
+            "value_ms": 0.2827,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6286,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 1.0207,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 1.2152,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "audit_persist_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.1208,
+          "mean_ms": 1.4727,
+          "p50": {
+            "value_ms": 0.2089,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.6481,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 46.7278,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 169.3549,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "complete_job_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.113,
+          "mean_ms": 0.4159,
+          "p50": {
+            "value_ms": 0.1467,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 0.2536,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 0.4986,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 75.3783,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "run_audit_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.2993,
+          "mean_ms": 1.8439,
+          "p50": {
+            "value_ms": 0.5447,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.3493,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 46.978,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 170.5436,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        },
+        "worker_turn_total_ms": {
+          "available": true,
+          "count": 300,
+          "min_ms": 0.5465,
+          "mean_ms": 3.087,
+          "p50": {
+            "value_ms": 0.8833,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p95": {
+            "value_ms": 1.9027,
+            "sample_count": 300,
+            "status": "minimum_sample_count_met"
+          },
+          "p99": {
+            "value_ms": 48.0124,
+            "sample_count": 300,
+            "status": "preliminary"
+          },
+          "max_ms": 308.6621,
+          "sample_convention_note": "Reporting conventions (n=300; not statistical guarantees): P50=minimum_sample_count_met (min>=30), P95=minimum_sample_count_met (prelim>=100, min>=300), P99=preliminary (prelim>=100, min>=500)."
+        }
+      },
+      "server_resources": {
+        "process_scope": "separate_server_process_only",
+        "pid": 22596,
+        "measurement_source": "windows_GetProcessMemoryInfo_and_GetProcessTimes",
+        "cpu_seconds": 0.7344,
+        "rss_start_bytes": 70205440,
+        "rss_end_bytes": 75931648,
+        "rss_delta_bytes": 5726208,
+        "observed_peak_rss_bytes": 75931648,
+        "rss_sample_count": 68,
+        "lifetime_peak_rss_bytes": 75931648
+      },
+      "client_resources": {
+        "process_scope": "client_load_generator_process",
+        "pid": 15148,
+        "measurement_source": "windows_GetProcessMemoryInfo",
+        "cpu_seconds": 0.375,
+        "rss_start_bytes": 117547008,
+        "rss_end_bytes": 118173696,
+        "rss_delta_bytes": 626688,
+        "observed_peak_rss_bytes": 118235136,
+        "rss_sample_count": 68,
+        "lifetime_peak_rss_bytes": 121954304
+      },
+      "sqlite_storage": {
+        "db_bytes_active": 2326528,
+        "wal_bytes_active": 4194192,
+        "wal_bytes_observed_peak": 4194192,
+        "shm_bytes_active": 32768,
+        "total_active_bytes": 6553488,
+        "db_bytes_after_close": 2371584,
+        "wal_bytes_after_close": 0,
+        "calls_count": 300,
+        "completed_jobs": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "audit_runs_count": 300,
+        "findings_count": 300,
+        "total_retry_attempts": 0
+      },
+      "integrity": {
+        "passed": true,
+        "calls_expected": 300,
+        "calls_stored": 300,
+        "completed_jobs": 300,
+        "audit_runs_stored": 300,
+        "failed_jobs": 0,
+        "pending_jobs": 0,
+        "findings_verified_calls": 300,
+        "findings_mismatched_calls": 0,
+        "redaction_checked_calls": 25,
+        "redaction_leaks_detected": 0,
+        "notes": []
+      }
+    }
+  ],
+  "methodology_notes": [
+    "All workloads executed over real HTTP/1.1 loopback TCP sockets against an isolated child Uvicorn server process.",
+    "Open-model paced profiles schedule independent asyncio arrival tasks at fixed rate ticks and count dropped arrivals on saturation.",
+    "Measured paced windows (~103 s at 1.1574 cps and ~26-30 s at 11.6 cps) demonstrate sustained handling during those windows only and do not establish 24-hour endurance.",
+    "Server RSS WorkingSet and CPU time were sampled from the child Uvicorn OS PID separately from the client load-generator process.",
+    "Every completed workload verified DB row parity, full PolicyEngine finding equivalence, and redacted TCP PII isolation.",
+    "SQLite WAL durability mode for this run: PRAGMA synchronous = FULL.",
+    "Ablation arms pin an immutable PolicySetConfig via policy_provider in the harness to isolate raw YAML byte-read overhead beyond production byte-validated policy caching."
+  ]
+}

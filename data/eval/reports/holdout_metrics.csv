@@ -1,0 +1,11 @@
+scope,aggregation_method,category,classification,finding_tp,finding_fp,finding_fn,finding_support,finding_precision,finding_recall,finding_f1,scenario_tp,scenario_fp,scenario_tn,scenario_fn,scenario_precision,scenario_recall,scenario_f1
+detector_classification,per_slice,authorization,REVIEW_REQUIRED,6,0,0,6,1.0,1.0,1.0,6,0,84,0,1.0,1.0,1.0
+detector_classification,per_slice,authorization,VIOLATION,11,0,0,11,1.0,1.0,1.0,11,0,79,0,1.0,1.0,1.0
+detector_classification,per_slice,confirmation,REVIEW_REQUIRED,4,0,0,4,1.0,1.0,1.0,4,0,86,0,1.0,1.0,1.0
+detector_classification,per_slice,confirmation,VIOLATION,9,0,0,9,1.0,1.0,1.0,9,0,81,0,1.0,1.0,1.0
+detector_classification,per_slice,sensitive_data,REVIEW_REQUIRED,18,0,0,18,1.0,1.0,1.0,16,0,74,0,1.0,1.0,1.0
+detector_classification,per_slice,tool_consistency,REVIEW_REQUIRED,5,0,0,5,1.0,1.0,1.0,5,0,85,0,1.0,1.0,1.0
+detector_classification,per_slice,tool_consistency,VIOLATION,14,0,0,14,1.0,1.0,1.0,14,0,76,0,1.0,1.0,1.0
+classification_aggregate,micro,ALL,VIOLATION,34,0,0,34,1.0,1.0,1.0,28,0,62,0,1.0,1.0,1.0
+classification_aggregate,micro,ALL,REVIEW_REQUIRED,33,0,0,33,1.0,1.0,1.0,31,0,59,0,1.0,1.0,1.0
+classification_aggregate,micro,ALL,INFORMATIONAL,0,0,0,0,0.0,0.0,0.0,0,0,90,0,0.0,0.0,0.0
