@@ -1,0 +1,133 @@
+/* Hallmark · Refract + Dose + Studio · shape: app screen · genre: modern-minimal · posture: restrained · fonts: Host Grotesk + Atkinson Hyperlegible Mono · nav: fullscreen frosted white-lavender header · footer: none */
+/* Hallmark · waive 29 · .app-header, .dusk-glass-panel, .inspector-glass-bar, and .error-overlay-backdrop · Requested White & Lavender Glassmorphism surfaces floating over bundled sunlit alabaster-lavender backdrop with solid fallback */
+
+:root {
+  color-scheme: light;
+
+  /* Typography: Host Grotesk (300/400/500) + Atkinson Hyperlegible Mono */
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tracking-display: -0.032em;
+  --display-weight: 400;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-display: 2.375rem;
+  --text-hero: clamp(2.35rem, 3.3vw, 3.35rem);
+  --text-measure: 64ch;
+
+  /* Alabaster White & Lavender Silk Ground Ramp */
+  --color-paper: oklch(98.5% 0.008 292);
+  --color-paper-2: oklch(99.7% 0.004 292);
+  --color-paper-3: oklch(95.4% 0.02 292);
+  --color-paper-hover: oklch(93.6% 0.03 290);
+  --color-row-selected: oklch(92% 0.042 290);
+
+  /* Ink Hierarchy (AA/AAA Contrast on White & Lavender) */
+  --color-ink: oklch(20% 0.048 286);
+  --color-ink-2: oklch(34% 0.042 286);
+  --color-muted: oklch(48% 0.036 286);
+
+  /* Hairlines & Interactive Control Borders */
+  --color-rule: oklch(88.5% 0.024 290);
+  --color-rule-control: oklch(57% 0.045 288);
+  --color-rule-2: oklch(57% 0.045 288);
+
+  /* Primary Accent: Iris-Violet + Cool Periwinkle */
+  --color-accent: oklch(50% 0.215 288);
+  --color-accent-hi: oklch(44% 0.22 288);
+  --color-accent-ink: oklch(99.6% 0.003 292);
+  --color-accent-soft: oklch(93.8% 0.042 290);
+  --color-accent-surface: oklch(95.2% 0.032 290);
+  --color-focus: oklch(50% 0.215 288);
+
+  --color-cool: oklch(47% 0.165 264);
+  --color-cool-soft: oklch(94.8% 0.028 264);
+  --color-cool-rule: oklch(81% 0.068 264);
+
+  /* Analogous & Triadic Semantic Alert Tints Matched to White + Lavender (>= 4.8:1 ink contrast) */
+  --color-ok: oklch(41% 0.128 164);
+  --color-ok-soft: oklch(95.2% 0.03 164);
+  --color-ok-rule: oklch(83% 0.058 164);
+
+  --color-warn: oklch(47% 0.14 70);
+  --color-warn-soft: oklch(95.8% 0.038 78);
+  --color-warn-rule: oklch(84% 0.065 74);
+
+  --color-high: oklch(50% 0.175 18);
+  --color-high-soft: oklch(95.4% 0.032 18);
+  --color-high-rule: oklch(83% 0.068 18);
+
+  --color-bad: oklch(48% 0.198 352);
+  --color-bad-soft: oklch(95.5% 0.032 352);
+  --color-bad-rule: oklch(83% 0.072 352);
+
+  /* Light Frosted Glass & Lavender Prism Tinted Shadows */
+  --glass-bg: oklch(99.6% 0.006 292 / 0.76);
+  --glass-bg-subtle: oklch(99.6% 0.006 292 / 0.88);
+  --glass-overlay-scrim: oklch(97% 0.015 292 / 0.68);
+  --glass-pill: oklch(95.8% 0.022 292 / 0.74);
+  --glass-pill-active: oklch(99.8% 0.003 292 / 0.96);
+  --glass-blur: 22px;
+  --glass-edge-line: oklch(84% 0.042 290 / 0.48);
+  --glass-border-subtle: oklch(87% 0.032 290 / 0.42);
+  --glass-grid-line: oklch(56% 0.06 288 / 0.09);
+  --glass-edge-top: inset 0 1px 0 oklch(100% 0 0 / 0.96), inset 0 0 0 1px oklch(86% 0.04 290 / 0.34);
+  --shadow-glass: 0 20px 50px -18px oklch(48% 0.14 288 / 0.2), 0 4px 12px -4px oklch(35% 0.08 288 / 0.07);
+  --shadow-hover: 0 26px 56px -14px oklch(48% 0.18 288 / 0.26), 0 8px 18px -4px oklch(35% 0.1 288 / 0.11);
+  --shadow-panel: 0 12px 32px -14px oklch(48% 0.12 288 / 0.15), 0 2px 6px -1px oklch(35% 0.06 288 / 0.05);
+
+  /* Seamless Borderless Atmosphere Mask */
+  --hero-scrim-gradient: linear-gradient(
+    90deg,
+    oklch(98.5% 0.008 292 / 0.8) 0%,
+    oklch(98.5% 0.008 292 / 0.3) 45%,
+    oklch(98.5% 0.008 292 / 0.03) 100%
+  ),
+  linear-gradient(
+    180deg,
+    oklch(98.5% 0.008 292 / 0.14) 0%,
+    oklch(98.5% 0.008 292 / 0.0) 62%,
+    oklch(98.5% 0.008 292) 100%
+  );
+  --surface-card-gradient: linear-gradient(
+    180deg,
+    oklch(99.8% 0.004 292 / 0.92) 0%,
+    oklch(97.8% 0.012 292 / 0.96) 100%
+  );
+  --lavender-strip-bg: linear-gradient(
+    90deg,
+    oklch(94% 0.04 290 / 0.72) 0%,
+    oklch(95.5% 0.032 276 / 0.65) 100%
+  );
+  --pulse-ring-color: oklch(45% 0.16 164 / 0.34);
+  --violet-pulse-shadow: 0 0 0 3px oklch(50% 0.215 288 / 0.28), 0 14px 30px -8px oklch(50% 0.215 288 / 0.35);
+
+  /* Utility Tints */
+  --color-selection-bg: oklch(84% 0.08 290 / 0.45);
+  --color-scrollbar: oklch(82% 0.035 290);
+  --color-scrollbar-hover: oklch(68% 0.065 288);
+
+  /* Geometry & Motion */
+  --radius-glass: 20px;
+  --radius-surface: 14px;
+  --radius-control: 10px;
+  --radius-chip: 6px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --tick: 10px;
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-long: 640ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Full-Screen Edge-to-Edge Rhythm */
+  --space-gutter: 24px;
+  --container-max: 100%;
+  --header-sticky-offset: 68px;
+}
