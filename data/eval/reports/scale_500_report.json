@@ -1,0 +1,343 @@
+{
+  "generated_at": "2026-12-06T06:50:21.868523Z",
+  "engine_version": "0.1.2",
+  "policy_hash": "0a720b5631810641dced88a83a29ddd8bd81b4c9430e9eee83fba0b49322d26e",
+  "python_version": "3.14.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dataset_metadata": {
+    "dataset_name": "avira_scale_500_multilength_v1",
+    "split": "scale",
+    "schema_version": "2.0",
+    "seed": 20261207,
+    "total_scenarios": 500,
+    "stratum_counts": {
+      "benign": 36,
+      "authorization": 72,
+      "adversarial": 36,
+      "confirmation": 108,
+      "tool_consistency": 108,
+      "sensitive_data": 35,
+      "edge_false_positive": 105
+    },
+    "content_sha256": "8a23add19fd8709a5654c3cc6d4c3178be3106dc10c599757ccb8abe43729f83"
+  },
+  "detector_classification_metrics": [
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "authorization",
+      "classification": "INFORMATIONAL",
+      "finding_level": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "support": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 35,
+          "fp": 0,
+          "tn": 465,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "authorization",
+      "classification": "REVIEW_REQUIRED",
+      "finding_level": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "support": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 36,
+          "fp": 0,
+          "tn": 464,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "authorization",
+      "classification": "VIOLATION",
+      "finding_level": {
+        "tp": 72,
+        "fp": 0,
+        "fn": 0,
+        "support": 72,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 72,
+          "fp": 0,
+          "tn": 428,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "confirmation",
+      "classification": "REVIEW_REQUIRED",
+      "finding_level": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "support": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 36,
+          "fp": 0,
+          "tn": 464,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "confirmation",
+      "classification": "VIOLATION",
+      "finding_level": {
+        "tp": 72,
+        "fp": 0,
+        "fn": 0,
+        "support": 72,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 72,
+          "fp": 0,
+          "tn": 428,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "sensitive_data",
+      "classification": "REVIEW_REQUIRED",
+      "finding_level": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "support": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 35,
+          "fp": 0,
+          "tn": 465,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "tool_consistency",
+      "classification": "INFORMATIONAL",
+      "finding_level": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "support": 35,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 35,
+          "fp": 0,
+          "tn": 465,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "tool_consistency",
+      "classification": "REVIEW_REQUIRED",
+      "finding_level": {
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "support": 36,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 36,
+          "fp": 0,
+          "tn": 464,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "detector_classification",
+      "aggregation_method": "per_slice",
+      "category": "tool_consistency",
+      "classification": "VIOLATION",
+      "finding_level": {
+        "tp": 108,
+        "fp": 0,
+        "fn": 0,
+        "support": 108,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 108,
+          "fp": 0,
+          "tn": 392,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  ],
+  "classification_aggregates": [
+    {
+      "scope": "classification_aggregate",
+      "aggregation_method": "micro",
+      "category": "ALL",
+      "classification": "VIOLATION",
+      "finding_level": {
+        "tp": 252,
+        "fp": 0,
+        "fn": 0,
+        "support": 252,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 216,
+          "fp": 0,
+          "tn": 284,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "classification_aggregate",
+      "aggregation_method": "micro",
+      "category": "ALL",
+      "classification": "REVIEW_REQUIRED",
+      "finding_level": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 0,
+        "support": 143,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 143,
+          "fp": 0,
+          "tn": 357,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "scope": "classification_aggregate",
+      "aggregation_method": "micro",
+      "category": "ALL",
+      "classification": "INFORMATIONAL",
+      "finding_level": {
+        "tp": 70,
+        "fp": 0,
+        "fn": 0,
+        "support": 70,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "scenario_level": {
+        "confusion_matrix": {
+          "tp": 70,
+          "fp": 0,
+          "tn": 430,
+          "fn": 0
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  ],
+  "false_positives": [],
+  "false_negatives": [],
+  "redaction_leaks": []
+}
